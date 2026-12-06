@@ -1,42 +1,41 @@
-using ArbolesDeDecision.arboles;
-
-internal class ArbolFechaRegistro
+namespace ArbolesDeDecision.arboles
 {
-    private Nodo<int> raiz;
-
-    public ArbolFechaRegistro()
+    internal class ArbolFechaRegistro
     {
-        raiz = new Nodo<int>(MenorIgual, 202508);
-        raiz.si = new Nodo<int>(MenorIgual, 202503);
-        raiz.no = new Nodo<int>(MenorIgual, 202509);
+        private Nodo<int> raiz;
 
-        raiz.si.si = new Nodo<int>(1);
-        raiz.si.no = new Nodo<int>(1);
-        raiz.no.si = new Nodo<int>(0);
-        raiz.no.no = new Nodo<int>(1);
-    }
-
-    private static bool MenorIgual(int a, int b)
-    {
-        return a <= b;
-    }
-
-    public int Evaluar(int mesRegistro)
-    {
-        Nodo<int> temp = raiz;
-
-        while (temp.isHoja == false)
+        public ArbolFechaRegistro()
         {
-            if (temp.Pregunta(mesRegistro, temp.corte) == true)
-            {
-                temp = temp.si;
-            }
-            else
-            {
-                temp = temp.no;
-            }
+            raiz = new Nodo<int>(MenorIgual, 202508);
+            raiz.si = new Nodo<int>(1);
+            raiz.no = new Nodo<int>(MenorIgual, 202509);
+
+            raiz.no.si = new Nodo<int>(0);
+            raiz.no.no = new Nodo<int>(1);
         }
 
-        return temp.resultado;
+        private static bool MenorIgual(int a, int b)
+        {
+            return a <= b;
+        }
+
+        public int Evaluar(int mesRegistro)
+        {
+            Nodo<int> temp = raiz;
+
+            while (temp.isHoja == false)
+            {
+                if (temp.Pregunta(mesRegistro, temp.corte) == true)
+                {
+                    temp = temp.si;
+                }
+                else
+                {
+                    temp = temp.no;
+                }
+            }
+
+            return temp.resultado;
+        }
     }
 }
