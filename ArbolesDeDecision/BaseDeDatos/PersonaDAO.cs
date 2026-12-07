@@ -2,6 +2,7 @@
 using MySqlConnector;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace ArbolesDeDecision.BaseDeDatos
@@ -38,6 +39,46 @@ namespace ArbolesDeDecision.BaseDeDatos
                     Console.WriteLine(e.Message);
                 }
                 return id;
+            }
+        }
+
+        public static Personas.Persona Buscar(int id)
+        {
+            MySqlConnection c;
+            Personas.Persona persona = null;
+
+            using (c = new MySqlConnection(BD.Cadena()))
+            {
+                try
+                {
+                    c.Open();
+                    MySqlCommand cmd = c.CreateCommand();
+                    cmd.CommandText = "SELECT * FROM personas WHERE id=@id";
+                    cmd.Parameters.AddWithValue("@id", id);
+                    MySqlDataReader tabla;
+                    tabla = cmd.ExecuteReader();
+
+                    if (tabla.Read())
+                    {
+                        persona = new Personas.Persona();
+                        persona.id = tabla.GetInt32(0);
+                        persona.nombre = tabla.GetString(1);
+                        persona.apellido = tabla.GetString(2);
+                        persona.email = tabla.GetString(3);
+                        persona.telefono = tabla.GetString(4);
+                        persona.fecha_nacimiento = tabla.GetDateTime(tabla.GetOrdinal("fecha_nacimiento"));
+                        persona.ciudad = tabla.GetString(6);
+                        persona.fecha_registro = tabla.GetDateTime(tabla.GetOrdinal("fecha_registro"));
+                        persona.activo = tabla.GetInt32(8);
+                        persona.sexo = tabla.GetString(9);
+                    }
+                    c.Close();
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                }
+                return persona;
             }
         }
     }
