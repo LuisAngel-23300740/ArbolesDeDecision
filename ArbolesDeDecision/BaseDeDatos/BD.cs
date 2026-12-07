@@ -9,8 +9,8 @@ namespace ArbolesDeDecision.BaseDeDatos
         private const string connectionString =
             "Server=localhost;" +
             "Database=Libreria;" +
-            "Uid=;" +
-            "Pwd=";
+            "Uid=Luis;" +
+            "Pwd=luigi.11";
 
         public static string Cadena()
         {
